@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Accessibility | SafeClick</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header>
+        <div class="header-inner">
+            <div class="header-top">
+                <a href="index.html" class="site-title">Safe<span>Click</span></a>
+                <span class="sdg-pill">UN SDG 4 &bull; Philippines</span>
+            </div>
+            <nav aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="lessons.html">Lessons</a>
+                <a href="toolkit.html">Safety Toolkit</a>
+                <a href="help.html" aria-current="page">Help</a>
+                <a href="about.html">About &amp; SDG 4</a>
+                <a href="references.html">References</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section aria-labelledby="help-heading">
+            <h1 id="help-heading">Help and accessibility</h1>
+            <p class="lead">Read common questions, preview upcoming accessibility options, or send us a message.</p>
+        </section>
+
+        <figure class="media-figure">
+            <img src="accessibility-tools.svg" alt="Illustration showing text scaling A+, high contrast Aa, and keyboard Tab navigation controls">
+            <figcaption>Figure 9: SafeClick Planned Accessibility Controls. Original graphic created for SafeClick (CC BY 4.0).</figcaption>
+        </figure>
+
+        <section class="card card-centered" aria-labelledby="read-options">
+            <h2 id="read-options">Make the page easier to read</h2>
+            <p>Placeholder reading controls (select any option to view the accessibility preview):</p>
+            <div class="btn-group">
+                <a href="coming-soon.html" class="btn btn-secondary btn-placeholder" aria-label="Normal text size (placeholder)">A</a>
+                <a href="coming-soon.html" class="btn btn-secondary btn-placeholder btn-size-lg" aria-label="Larger text size (placeholder)">A+</a>
+                <a href="coming-soon.html" class="btn btn-secondary btn-placeholder btn-size-xl" aria-label="Largest text size (placeholder)">A++</a>
+                <a href="coming-soon.html" class="btn btn-contrast" aria-label="High contrast theme (placeholder)">High contrast</a>
+            </div>
+            <p><span class="demo-tag">Placeholder Buttons &mdash; No JavaScript yet</span></p>
+        </section>
+
+        <section class="card" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Common questions</h2>
+            <p><strong>Do I need to create an account?</strong><br>
+            No. Every lesson and checklist on SafeClick is completely free and open.</p>
+
+            <p><strong>How long does a lesson take?</strong><br>
+            About 10 minutes each, including a 3-question quiz.</p>
+
+            <p><strong>Can I print a lesson or checklist?</strong><br>
+            Yes. Use your browser's print option or open the <a href="cheatsheet.html">Printable Cheat Sheet</a>.</p>
+
+            <p><strong>Where can I check your educational sources?</strong><br>
+            Visit our <a href="references.html">References &amp; Attribution</a> page for all APA sources.</p>
+        </section>
+
+        <section aria-labelledby="contact-legend">
+            <form action="message-sent.html" method="get" class="contact-form" aria-label="Contact form">
+                <fieldset>
+                    <legend id="contact-legend">Contact us</legend>
+                    <p><span class="demo-tag">Placeholder Form &mdash; No JavaScript yet (opens confirmation page)</span></p>
+
+                    <div class="form-group">
+                        <label for="name" class="field-label">Your name:</label>
+                        <input type="text" id="name" name="name" placeholder="e.g., Maria Santos" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="field-label">Your email:</label>
+                        <input type="email" id="email" name="email" placeholder="e.g., maria@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="field-label">Your message:</label>
+                        <textarea id="message" name="message" placeholder="How can we help you?" rows="4" required></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-placeholder">Send (Placeholder)</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SafeClick: Free Digital Literacy &amp; Online Safety Skills for Filipinos (SDG 4).</p>
+        <p><strong>Mabanta, Dan Clyde V. | BSCS-1 IAA1</strong></p>
+        <nav aria-label="Footer">
+            <a href="about.html">About &amp; SDG 4</a> |
+            <a href="help.html">Contact &amp; Accessibility</a> |
+            <a href="coming-soon.html">Accessibility Preview</a> |
+            <a href="references.html">References</a>
+        </nav>
+    </footer>
+
+</body>
+
+</html>

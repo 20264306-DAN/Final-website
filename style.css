@@ -1,0 +1,711 @@
+/* ==========================================================================
+   SafeClick Shared Stylesheet (Pure CSS3 — No JavaScript / No Bootstrap)
+   Aligned with UN SDG 4 (Quality Education) - Philippine Digital Literacy
+   ========================================================================== */
+
+/* 1. CSS Custom Properties (Color Scheme & Typography Tokens) */
+:root {
+    --navy-dark: #1b2a38;       /* Deep slate navy for header & footer */
+    --navy-primary: #243b53;    /* Brand navy for buttons & table headers */
+    --blue-accent: #3b82f6;     /* Bright accessible blue for active states */
+    --blue-soft: #e0f2fe;       /* Soft sky tint for legends & highlights */
+    --bg-page: #f0f6fc;         /* Calm ice-blue page background */
+    --bg-card: #ffffff;         /* High-contrast white card surface */
+    --text-main: #102a43;       /* Deep slate body text (WCAG AAA contrast) */
+    --text-muted: #486581;      /* Muted slate for subtitles & captions */
+    --border-light: #bcccdc;    /* Clean card & input border */
+    --success-bg: #dcfce7;      /* Soft green status badge background */
+    --success-text: #166534;    /* Dark green status badge text */
+    --warn-bg: #fef3c7;         /* Soft amber status/placeholder badge background */
+    --warn-text: #92400e;       /* Dark amber status/placeholder badge text */
+}
+
+/* 2. Global Reset & Base Layout */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    text-align: center;
+}
+
+/* 3. Accessibility: Skip Link & Keyboard Focus Indicators */
+.skip {
+    position: absolute;
+    left: -999px;
+}
+
+.skip:focus {
+    left: 12px;
+    top: 12px;
+    z-index: 100;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 2px solid var(--blue-accent);
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--blue-accent);
+    outline-offset: 3px;
+}
+
+/* 4. Header & Navigation (Pure CSS Flexbox — Always Accessible on All Screens) */
+header {
+    background-color: var(--navy-dark);
+    color: #ffffff;
+    padding: 18px 24px;
+    border-bottom: 4px solid var(--blue-accent);
+}
+
+.header-inner {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.site-title {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.site-title span {
+    color: #93c5fd;
+}
+
+.sdg-pill {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #e0f2fe;
+    border: 1px solid rgba(147, 197, 253, 0.4);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+nav[aria-label="Main"] {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-top: 12px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav[aria-label="Main"] a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav[aria-label="Main"] a:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+nav[aria-label="Main"] a[aria-current="page"] {
+    background-color: var(--blue-accent);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* 5. Main Content Area & Typography */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+h1 {
+    color: var(--text-main);
+    font-size: 2.15rem;
+    line-height: 1.25;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+h2 {
+    color: var(--navy-primary);
+    font-size: 1.45rem;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+h3 {
+    color: var(--text-main);
+    font-size: 1.2rem;
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+
+.lead {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin: 0 auto 24px auto;
+}
+
+.section-heading {
+    margin-top: 32px;
+    margin-bottom: 14px;
+}
+
+/* 6. Content Cards & Grid Layout */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 22px auto;
+    max-width: 660px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(16, 42, 67, 0.06);
+}
+
+.card-centered {
+    text-align: center;
+}
+
+.card-narrow {
+    max-width: 480px;
+}
+
+.card ul,
+.card ol {
+    margin: 10px 0 0 0;
+    padding-left: 22px;
+}
+
+.card li {
+    margin-bottom: 10px;
+}
+
+.card li:last-child {
+    margin-bottom: 0;
+}
+
+.card-tip {
+    margin-top: 16px;
+    margin-bottom: 0;
+    padding: 12px 16px;
+    background-color: var(--blue-soft);
+    border-left: 4px solid var(--blue-accent);
+    border-radius: 6px;
+    font-size: 0.98rem;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    max-width: 660px;
+    margin: 22px auto;
+    text-align: left;
+}
+
+.grid-two .card {
+    margin: 0;
+    max-width: none;
+}
+
+/* 7. Figures, Images & Videos (Responsive & Attributed) */
+.media-figure {
+    margin: 22px auto;
+    max-width: 660px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(16, 42, 67, 0.06);
+}
+
+.media-figure img,
+.media-figure video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.media-figure figcaption {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* 8. Buttons & Placeholder Controls (No JavaScript Yet) */
+.btn-group {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    background-color: var(--navy-primary);
+    color: #ffffff;
+    text-decoration: none;
+    border: 2px solid var(--navy-primary);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--blue-accent);
+    border-color: var(--blue-accent);
+}
+
+.btn-small {
+    padding: 6px 14px;
+    font-size: 0.9rem;
+}
+
+.btn-secondary {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 2px solid var(--navy-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--blue-soft);
+}
+
+/* Dashed border indicates a static UI placeholder (No JavaScript yet) */
+.btn-placeholder {
+    border-style: dashed;
+}
+
+.btn-contrast {
+    background-color: #000000;
+    color: #ffeb3b;
+    border: 2px dashed #ffeb3b;
+}
+
+.btn-contrast:hover {
+    background-color: #1f2937;
+    border-color: #ffeb3b;
+}
+
+.btn-size-lg {
+    font-size: 1.2rem;
+}
+
+.btn-size-xl {
+    font-size: 1.4rem;
+}
+
+.demo-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: var(--warn-bg);
+    color: var(--warn-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* 9. Tables (Lessons, Quiz Results & References) */
+.table-wrap {
+    overflow-x: auto;
+    margin: 22px auto;
+    max-width: 780px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(16, 42, 67, 0.06);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+caption {
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 14px 16px;
+    color: var(--text-main);
+    background-color: var(--blue-soft);
+    border-bottom: 1px solid var(--border-light);
+}
+
+thead tr {
+    background-color: var(--navy-primary);
+    color: #ffffff;
+}
+
+th, td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.06);
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.row-title {
+    font-weight: 700;
+}
+
+.row-normal {
+    font-weight: 400;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-beginner {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+}
+
+.badge-intermediate {
+    background-color: var(--warn-bg);
+    color: var(--warn-text);
+}
+
+.badge-placeholder {
+    background-color: var(--blue-soft);
+    color: var(--navy-primary);
+    border: 1px dashed var(--navy-primary);
+}
+
+/* 10. Forms, Quizzes & Score Display */
+.quiz-form,
+.contact-form {
+    max-width: 660px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+fieldset {
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 20px 24px;
+    background-color: var(--bg-card);
+    margin: 0 0 18px 0;
+    box-shadow: 0 2px 6px rgba(16, 42, 67, 0.05);
+}
+
+legend {
+    font-weight: 700;
+    color: var(--text-main);
+    background-color: var(--blue-soft);
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 1.05rem;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.field-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+textarea {
+    resize: vertical;
+}
+
+progress {
+    width: 100%;
+    max-width: 420px;
+    height: 18px;
+    accent-color: var(--blue-accent);
+}
+
+.score-label {
+    margin: 0;
+    font-weight: 700;
+    color: var(--navy-primary);
+}
+
+.score-number {
+    font-size: 3.4rem;
+    font-weight: 800;
+    margin: 6px 0;
+    color: var(--text-main);
+}
+
+.score-bars {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0 14px 0;
+}
+
+.score-bar {
+    display: inline-block;
+    width: 72px;
+    height: 14px;
+    border-radius: 4px;
+    border: 2px solid var(--navy-primary);
+    background-color: var(--bg-card);
+}
+
+.score-bar-filled {
+    background-color: var(--blue-accent);
+    border-color: var(--blue-accent);
+}
+
+.score-feedback {
+    margin: 0;
+    font-weight: 700;
+    color: var(--success-text);
+}
+
+.status-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 16px auto;
+    border-radius: 50%;
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    font-size: 2.6rem;
+    line-height: 80px;
+    font-weight: 700;
+}
+
+/* 11. Printable Cheat Sheet & Placeholder Preview Tiles */
+.sheet-preview {
+    max-width: 520px;
+    margin: 22px auto;
+    padding: 28px 32px;
+    background-color: var(--bg-card);
+    border: 2px solid var(--navy-dark);
+    border-radius: 8px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(16, 42, 67, 0.08);
+}
+
+.sheet-title {
+    margin: 0 0 14px 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-align: center;
+    border-bottom: 2px solid var(--blue-accent);
+    padding-bottom: 8px;
+}
+
+.sheet-preview h2 {
+    font-size: 1.15rem;
+    margin: 18px 0 8px 0;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 4px;
+}
+
+.checklist-plain {
+    margin: 0;
+    padding-left: 4px;
+    list-style: none;
+}
+
+.checklist-plain li {
+    margin-bottom: 6px;
+}
+
+.sheet-footer {
+    margin: 18px 0 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.option-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 22px auto;
+    max-width: 640px;
+}
+
+.option-tile {
+    width: 140px;
+    padding: 18px 12px;
+    background-color: var(--bg-card);
+    border: 2px dashed var(--navy-primary);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.option-tile-dark {
+    background-color: #000000;
+    color: #ffeb3b;
+    border: 2px dashed #ffeb3b;
+}
+
+.sample-normal {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.sample-large {
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+.sample-largest {
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.note {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin: 12px auto 0 auto;
+    max-width: 560px;
+}
+
+.apa-list {
+    padding-left: 24px;
+}
+
+.apa-list li {
+    margin-bottom: 14px;
+    padding-left: 12px;
+    text-indent: -12px;
+}
+
+/* 12. Footer */
+footer {
+    background-color: var(--navy-dark);
+    color: #e2e8f0;
+    padding: 24px 20px;
+    border-top: 4px solid var(--blue-accent);
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0 0 8px 0;
+    font-size: 0.98rem;
+}
+
+footer a {
+    color: #93c5fd;
+    text-decoration: none;
+    margin: 0 6px;
+    font-size: 0.95rem;
+}
+
+footer a:hover {
+    text-decoration: underline;
+    color: #ffffff;
+}
+
+/* 13. Responsive Breakpoints (Mobile & Tablet) */
+@media (max-width: 650px) {
+    .sdg-pill {
+        display: none;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    .card,
+    fieldset,
+    .sheet-preview {
+        padding: 18px 18px;
+    }
+}
+
+/* 14. Print Stylesheet for Cheat Sheet */
+@media print {
+    header,
+    footer,
+    .btn-group,
+    .skip,
+    .note,
+    .demo-tag {
+        display: none;
+    }
+
+    body {
+        background-color: #ffffff;
+        color: #000000;
+    }
+
+    .sheet-preview {
+        box-shadow: none;
+        border: 2px solid #000000;
+        margin: 0 auto;
+    }
+}
