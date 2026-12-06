@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-labelledby="t11">
+  <title id="t11">SafeClick Learner Achievement Badge</title>
+  <rect width="640" height="200" rx="16" fill="#eff6ff"/>
+  <circle cx="320" cy="100" r="68" fill="#243b53" stroke="#3b82f6" stroke-width="6"/>
+  <path d="M292 100 L312 120 L352 78" fill="none" stroke="#4ade80" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
